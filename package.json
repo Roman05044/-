@@ -1,10 +1,11 @@
 {
   "name": "qa-automation",
   "version": "1.0.0",
-  "description": "Лабораторна робота № 6 — Автоматизація тестування вебінтерфейсу (Playwright)",
+  "description": "Лабораторна робота № 8 — Page Object Model, фікстури та тестові дані (Playwright)",
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
+    "test:isolation": "playwright test --workers=4 --repeat-each=5",
     "test:ui": "playwright test --ui",
     "test:debug": "playwright test --debug",
     "test:report": "playwright show-report",
@@ -17,6 +18,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.5",
     "eslint": "^10.12.0",
