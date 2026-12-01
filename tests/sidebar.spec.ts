@@ -1,26 +1,14 @@
-import { test, expect } from '@playwright/test';
-import { USERS } from './data';
+import { test, expect } from './fixtures';
 
-test.describe('Бічне меню (Варіант 5)', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/');
-    await page.getByPlaceholder('Username').fill(USERS.standard.username);
-    await page.getByPlaceholder('Password').fill(USERS.standard.password);
-    await page.getByRole('button', { name: 'Login' }).click();
-    await expect(page).toHaveURL(/inventory\.html/);
-  });
-
+test.describe('Бічне меню', () => {
   test('відкриття бічного меню відображає всі очікувані пункти навігації', async ({
-    page,
+    inventoryPage,
   }) => {
-    await page.getByRole('button', { name: 'Open Menu' }).click();
+    await inventoryPage.openMenu();
 
-    const navigation = page.getByRole('navigation');
-    await expect(navigation).toBeVisible();
-
-    const menuItems = navigation.locator('.bm-item');
-    await expect(menuItems).toHaveCount(5);
-    await expect(menuItems).toHaveText([
+    await expect(inventoryPage.sidebar.root).toBeVisible();
+    await expect(inventoryPage.sidebar.items).toHaveCount(5);
+    await expect(inventoryPage.sidebar.items).toHaveText([
       'All Items',
       'Dynamic Catalog',
       'About',
@@ -28,32 +16,24 @@ test.describe('Бічне меню (Варіант 5)', () => {
       'Reset App State',
     ]);
 
-    await expect(
-      navigation.getByRole('button', { name: 'All Items' }),
-    ).toBeVisible();
-    await expect(
-      navigation.getByRole('button', { name: 'Dynamic Catalog' }),
-    ).toBeVisible();
-    await expect(navigation.getByRole('link', { name: 'About' })).toBeVisible();
-    await expect(
-      navigation.getByRole('button', { name: 'Logout' }),
-    ).toBeVisible();
-    await expect(
-      navigation.getByRole('button', { name: 'Reset App State' }),
-    ).toBeVisible();
+    await expect(inventoryPage.sidebar.allItemsButton).toBeVisible();
+    await expect(inventoryPage.sidebar.dynamicCatalogButton).toBeVisible();
+    await expect(inventoryPage.sidebar.aboutLink).toBeVisible();
+    await expect(inventoryPage.sidebar.logoutButton).toBeVisible();
+    await expect(inventoryPage.sidebar.resetAppStateButton).toBeVisible();
   });
 
   test('вихід із системи через пункт «Logout» повертає користувача на сторінку входу', async ({
     page,
+    inventoryPage,
+    loginPage,
   }) => {
-    await page.getByRole('button', { name: 'Open Menu' }).click();
+    await inventoryPage.openMenu();
 
-    const logoutButton = page.getByRole('button', { name: 'Logout' });
-    await expect(logoutButton).toBeVisible();
-    await logoutButton.click();
+    await expect(inventoryPage.sidebar.logoutButton).toBeVisible();
+    await inventoryPage.sidebar.logout();
 
     await expect(page).toHaveURL('https://www.saucedemo.com/');
-    await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
-    await expect(page.getByPlaceholder('Username')).toBeVisible();
+    await expect(loginPage.form).toBeVisible();
   });
 });
