@@ -6,25 +6,33 @@ import {
 } from './data/factories';
 
 test.describe('Оформлення замовлення', () => {
-  test('оформлення замовлення завершується подякою', async ({
-    inventoryPage,
-    cartPage,
-    checkoutPage,
-  }) => {
-    await inventoryPage.product('Sauce Labs Bike Light').addToCart();
-    await inventoryPage.header.openCart();
+  test(
+    'оформлення замовлення завершується подякою',
+    { tag: '@smoke' },
+    async ({ inventoryPage, cartPage, checkoutPage }) => {
+      await test.step('Додати товар до кошика', async () => {
+        await inventoryPage.product('Sauce Labs Bike Light').addToCart();
+      });
 
-    await expect(cartPage.items).toHaveCount(1);
-    await cartPage.checkout();
+      await test.step('Перейти до кошика та розпочати оформлення', async () => {
+        await inventoryPage.header.openCart();
+        await expect(cartPage.items).toHaveCount(1);
+        await cartPage.checkout();
+      });
 
-    await checkoutPage.fillCustomer(makeCustomer());
-    await expect(checkoutPage.summaryInfo).toBeVisible();
+      await test.step('Заповнити дані покупця й підтвердити замовлення', async () => {
+        await checkoutPage.fillCustomer(makeCustomer());
+        await expect(checkoutPage.summaryInfo).toBeVisible();
+        await checkoutPage.finish();
+      });
 
-    await checkoutPage.finish();
-    await expect(checkoutPage.completeHeader).toHaveText(
-      'Thank you for your order!',
-    );
-  });
+      await test.step('Перевірити повідомлення про успішне замовлення', async () => {
+        await expect(checkoutPage.completeHeader).toHaveText(
+          'Thank you for your order!',
+        );
+      });
+    },
+  );
 
   test('порожнє прізвище блокує оформлення', async ({
     inventoryPage,
@@ -51,19 +59,24 @@ test.describe('Оформлення замовлення з межовими д�
       const customer = makeBoundaryCustomer(scenario.kind);
       expect(customer[scenario.field]).toMatch(scenario.pattern);
 
-      await inventoryPage.product('Sauce Labs Backpack').addToCart();
-      await inventoryPage.header.openCart();
-      await cartPage.checkout();
+      await test.step('Додати товар і перейти до форми оформлення', async () => {
+        await inventoryPage.product('Sauce Labs Backpack').addToCart();
+        await inventoryPage.header.openCart();
+        await cartPage.checkout();
+      });
 
-      await checkoutPage.fillCustomer(customer);
+      await test.step(`Ввести межові дані (${scenario.title})`, async () => {
+        await checkoutPage.fillCustomer(customer);
+        await expect(checkoutPage.error).toHaveCount(0);
+        await expect(checkoutPage.summaryInfo).toBeVisible();
+      });
 
-      await expect(checkoutPage.error).toHaveCount(0);
-      await expect(checkoutPage.summaryInfo).toBeVisible();
-
-      await checkoutPage.finish();
-      await expect(checkoutPage.completeHeader).toHaveText(
-        'Thank you for your order!',
-      );
+      await test.step('Завершити оформлення замовлення', async () => {
+        await checkoutPage.finish();
+        await expect(checkoutPage.completeHeader).toHaveText(
+          'Thank you for your order!',
+        );
+      });
     });
   }
 });

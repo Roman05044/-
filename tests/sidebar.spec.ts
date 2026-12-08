@@ -23,17 +23,17 @@ test.describe('Бічне меню', () => {
     await expect(inventoryPage.sidebar.resetAppStateButton).toBeVisible();
   });
 
-  test('вихід із системи через пункт «Logout» повертає користувача на сторінку входу', async ({
-    page,
-    inventoryPage,
-    loginPage,
-  }) => {
-    await inventoryPage.openMenu();
+  test(
+    'вихід із системи через пункт «Logout» повертає користувача на сторінку входу',
+    { tag: '@smoke' },
+    async ({ page, inventoryPage, loginPage }) => {
+      await inventoryPage.openMenu();
 
-    await expect(inventoryPage.sidebar.logoutButton).toBeVisible();
-    await inventoryPage.sidebar.logout();
+      await expect(inventoryPage.sidebar.logoutButton).toBeVisible();
+      await inventoryPage.sidebar.logout();
 
-    await expect(page).toHaveURL('https://www.saucedemo.com/');
-    await expect(loginPage.form).toBeVisible();
-  });
+      await expect(page).toHaveURL('https://www.saucedemo.com/');
+      await expect(loginPage.form).toBeVisible();
+    },
+  );
 });
