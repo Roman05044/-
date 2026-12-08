@@ -18,6 +18,10 @@ export default tseslint.config(
       'dist/',
       'playwright-report/',
       'test-results/',
+      'blob-report/',
+      'all-blob-reports/',
+      'allure-results/',
+      'allure-report/',
     ],
   },
 );
