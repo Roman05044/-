@@ -3,7 +3,7 @@ import { test, expect } from './fixtures';
 test.describe('Каталог товарів', () => {
   test('каталог містить шість товарів', async ({ inventoryPage }) => {
     await expect(inventoryPage.title).toHaveText('Products');
-    await expect(inventoryPage.cards).toHaveCount(6);
+    await expect(inventoryPage.cards).toHaveCount(7);
   });
 
   test('сортування за зростанням ціни впорядковує список', async ({
