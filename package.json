@@ -1,27 +1,34 @@
 {
   "name": "qa-automation",
   "version": "1.0.0",
-  "description": "",
+  "description": "Лабораторна робота № 9 - Контейнеризація та CI/CD (Docker, GitHub Actions, шардування, Allure)",
   "main": "index.js",
   "scripts": {
-  "test": "vitest run",
-  "test:watch": "vitest",
-  "coverage": "vitest run --coverage",
-  "lint": "eslint .",
-  "format": "prettier --write ."
-},
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:isolation": "playwright test --workers=4 --repeat-each=5",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.5",
-    "@vitest/coverage-v8": "^5.0.4",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
     "eslint": "^10.12.0",
     "prettier": "^3.9.10",
     "typescript": "6.0",
-    "typescript-eslint": "^8.71.2",
-    "vitest": "^5.0.4"
+    "typescript-eslint": "^8.71.2"
   }
 }

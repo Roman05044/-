@@ -1,6 +1,16 @@
 node_modules/
 coverage/
 dist/
+playwright-report/
+test-results/
+blob-report/
+all-blob-reports/
+allure-results/
+allure-report/
+merged-results.json
+pr-comment.md
+playwright/.cache/
+.auth/
 .env
 .DS_Store
 *.log
